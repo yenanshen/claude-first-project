@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>颜鑫 — 嵌入式工程师 & AI 外包开发者</title>
+<style>
+/* ===== Reset & Base ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#e2e8f0;background:#0b1120;line-height:1.7;overflow-x:hidden}
+
+/* ===== Navigation ===== */
+nav{position:fixed;top:0;width:100%;z-index:100;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;transition:background .3s,box-shadow .3s}
+nav.scrolled{background:rgba(11,17,32,.95);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+nav .logo{font-weight:700;font-size:1.25rem;color:#fff}
+nav .logo span{color:#38bdf8}
+nav ul{display:flex;list-style:none;gap:2rem}
+nav a{color:#94a3b8;text-decoration:none;font-size:.875rem;transition:color .2s;letter-spacing:.02em}
+nav a:hover{color:#38bdf8}
+
+/* ===== Sections ===== */
+section{padding:6rem 2rem;max-width:1100px;margin:0 auto}
+
+/* ===== Hero ===== */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative}
+#hero .badge{display:inline-block;padding:.35rem 1rem;border:1px solid rgba(56,189,248,.3);border-radius:999px;font-size:.8rem;color:#38bdf8;margin-bottom:2rem;background:rgba(56,189,248,.05)}
+#hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;line-height:1.15;margin-bottom:1.5rem;color:#f1f5f9}
+#hero h1 .highlight{background:linear-gradient(135deg,#38bdf8,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+#hero .subtitle{font-size:1.2rem;color:#94a3b8;max-width:560px;margin-bottom:2.5rem}
+#hero .cta-group{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{padding:.85rem 2rem;border-radius:8px;font-size:.95rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:all .25s;border:none}
+.btn-primary{background:linear-gradient(135deg,#38bdf8,#6366f1);color:#fff;box-shadow:0 4px 24px rgba(56,189,248,.25)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(56,189,248,.4)}
+.btn-outline{border:1px solid rgba(148,163,184,.3);color:#cbd5e1;background:transparent}
+.btn-outline:hover{border-color:#38bdf8;color:#38bdf8;background:rgba(56,189,248,.05)}
+
+/* ===== Section Headers ===== */
+.section-header{text-align:center;margin-bottom:4rem}
+.section-header .tag{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:#38bdf8;margin-bottom:.5rem;display:block}
+.section-header h2{font-size:2.2rem;font-weight:700;color:#f1f5f9;margin-bottom:.75rem}
+.section-header p{color:#64748b;max-width:500px;margin:0 auto}
+
+/* ===== Services ===== */
+#services{background:rgba(15,23,42,.5)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem}
+.service-card{background:rgba(30,41,59,.6);border:1px solid rgba(71,85,105,.2);border-radius:12px;padding:2rem;transition:all .3s;position:relative;overflow:hidden}
+.service-card:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.3);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.service-card .icon{font-size:2rem;margin-bottom:1rem;display:block}
+.service-card h3{font-size:1.15rem;margin-bottom:.75rem;color:#f1f5f9}
+.service-card p{color:#94a3b8;font-size:.9rem}
+.service-card .tag-row{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.service-card .tag-row span{padding:.2rem .6rem;background:rgba(56,189,248,.1);color:#38bdf8;border-radius:4px;font-size:.75rem}
+
+/* ===== Process ===== */
+#process .process-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;position:relative}
+.process-step{text-align:center;padding:2rem 1rem;position:relative}
+.process-step .step-num{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#6366f1);color:#fff;font-weight:700;font-size:1.1rem;margin-bottom:1rem}
+.process-step h4{color:#f1f5f9;margin-bottom:.5rem}
+.process-step p{color:#94a3b8;font-size:.85rem}
+
+/* ===== About ===== */
+#about .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+#about .about-text h3{font-size:1.5rem;margin-bottom:1rem;color:#f1f5f9}
+#about .about-text p{color:#94a3b8;margin-bottom:1rem}
+.tech-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+.tech-tags span{padding:.4rem .9rem;background:rgba(30,41,59,.8);border:1px solid rgba(71,85,105,.3);border-radius:6px;font-size:.8rem;color:#cbd5e1}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stat-card{background:rgba(30,41,59,.6);border:1px solid rgba(71,85,105,.2);border-radius:12px;padding:1.5rem;text-align:center}
+.stat-card .num{font-size:2rem;font-weight:800;color:#38bdf8}
+.stat-card .label{color:#94a3b8;font-size:.85rem;margin-top:.3rem}
+
+/* ===== Projects ===== */
+#projects{background:rgba(15,23,42,.5)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
+.project-card{background:rgba(30,41,59,.6);border:1px solid rgba(71,85,105,.2);border-radius:12px;overflow:hidden;transition:all .3s}
+.project-card:hover{border-color:rgba(56,189,248,.3);transform:translateY(-4px)}
+.project-card .project-img{height:180px;background:linear-gradient(135deg,rgba(56,189,248,.15),rgba(99,102,241,.15));display:flex;align-items:center;justify-content:center;font-size:3rem}
+.project-card .project-body{padding:1.5rem}
+.project-card h4{color:#f1f5f9;margin-bottom:.5rem}
+.project-card p{color:#94a3b8;font-size:.85rem;margin-bottom:1rem}
+.project-card .project-tags{display:flex;gap:.4rem;flex-wrap:wrap}
+.project-card .project-tags span{font-size:.7rem;padding:.2rem .5rem;border-radius:4px;background:rgba(56,189,248,.1);color:#38bdf8}
+
+/* ===== Contact ===== */
+#contact{text-align:center}
+.contact-card{background:rgba(30,41,59,.6);border:1px solid rgba(71,85,105,.2);border-radius:16px;padding:3rem 2rem;max-width:600px;margin:0 auto}
+.contact-card h3{font-size:1.5rem;color:#f1f5f9;margin-bottom:.5rem}
+.contact-card .email{font-size:1.2rem;color:#38bdf8;margin:1.5rem 0}
+.contact-card .socials{display:flex;justify-content:center;gap:1.5rem;margin-top:1.5rem}
+.contact-card .socials a{color:#94a3b8;text-decoration:none;transition:color .2s}
+.contact-card .socials a:hover{color:#38bdf8}
+
+/* ===== Footer ===== */
+footer{text-align:center;padding:2rem;border-top:1px solid rgba(71,85,105,.2);color:#475569;font-size:.85rem}
+
+/* ===== Responsive ===== */
+@media(max-width:768px){
+  nav ul{display:none}
+  #hero h1{font-size:2.2rem}
+  #about .about-grid{grid-template-columns:1fr}
+  .about-stats{grid-template-columns:1fr 1fr}
+  section{padding:4rem 1.2rem}
+}
+
+/* ===== Animations ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.animate{animation:fadeUp .6s ease-out forwards}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <div class="logo">颜鑫<span>.dev</span></div>
+  <ul>
+    <li><a href="#hero">首页</a></li>
+    <li><a href="#services">服务</a></li>
+    <li><a href="#process">流程</a></li>
+    <li><a href="#about">关于</a></li>
+    <li><a href="#projects">案例</a></li>
+    <li><a href="#contact">联系</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="badge">🚀 个人开发者 | AI 赋能外包服务</div>
+  <h1>
+    嵌入式工程师<br>
+    <span class="highlight">跨界 AI 全栈开发</span>
+  </h1>
+  <p class="subtitle">
+    7 年嵌入式 C 语言功底 + AI 开发工具链。一个人就是一支团队——从微信小程序到企业官网，3 天交付，质量对标专业团队。
+  </p>
+  <div class="cta-group">
+    <a href="#contact" class="btn btn-primary">💬 联系我聊聊需求</a>
+    <a href="#services" class="btn btn-outline">↓ 看看我能做什么</a>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+  <div class="section-header">
+    <span class="tag">Services</span>
+    <h2>我能帮你做什么</h2>
+    <p>借助 AI 工具链，一个人撑起整个开发流程，价格是市场价的一半，质量不打折。</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="icon">📱</span>
+      <h3>微信小程序开发</h3>
+      <p>商城、会员系统、预约工具、企业展示。从零搭建到上线发布一站式搞定。</p>
+      <div class="tag-row">
+        <span>微信云开发</span><span>支付集成</span><span>扫码</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="icon">🌐</span>
+      <h3>企业官网 / 落地页</h3>
+      <p>响应式单页站、产品展示页、个人作品集。设计 + 开发 + 部署全包。</p>
+      <div class="tag-row">
+        <span>响应式</span><span>SEO优化</span><span>免费部署</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="icon">⚡</span>
+      <h3>自动化脚本定制</h3>
+      <p>数据采集、批量处理、报表生成、Excel 自动化。把重复劳动交给代码。</p>
+      <div class="tag-row">
+        <span>Python</span><span>爬虫</span><span>数据处理</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="icon">🧩</span>
+      <h3>Chrome 浏览器插件</h3>
+      <p>网页增强、数据提取、效率工具。轻量级、即装即用、按需定制。</p>
+      <div class="tag-row">
+        <span>Extension</span><span>工具类</span><span>轻量</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="icon">🔧</span>
+      <h3>嵌入式固件开发</h3>
+      <p>STM32 / ESP32 / Nordic 裸机与 RTOS 固件。从外设驱动到完整应用层。</p>
+      <div class="tag-row">
+        <span>Cortex-M</span><span>FreeRTOS</span><span>Keil MDK</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="icon">📊</span>
+      <h3>技术方案 / 咨询报告</h3>
+      <p>技术选型分析、架构设计文档、竞品调研报告。为企业技术决策提供依据。</p>
+      <div class="tag-row">
+        <span>PRD</span><span>架构设计</span><span>技术评估</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section id="process">
+  <div class="section-header">
+    <span class="tag">Workflow</span>
+    <h2>合作流程</h2>
+    <p>透明、分阶段、可验收——客户每一步都看得到交付物。</p>
+  </div>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-num">1</div>
+      <h4>需求沟通</h4>
+      <p>你描述想法，我整理成专业的产品需求文档（PRD），双方对齐确认。</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">2</div>
+      <h4>设计方案</h4>
+      <p>输出页面结构 + 交互流程 + 技术架构，确认后再动手写代码。</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">3</div>
+      <h4>开发实现</h4>
+      <p>前后端开发 + AI 代码审查 + 测试验证。每一步都有中间产出可检查。</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">4</div>
+      <h4>交付上线</h4>
+      <p>源码 + 部署文档 + 操作手册。协助上线，提供 1 个月免费维护。</p>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="section-header">
+    <span class="tag">About</span>
+    <h2>关于我</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <h3>从嵌入式到底层，从底层到全栈</h3>
+      <p>
+        我是一名嵌入式软件工程师，日常与 ARM Cortex-M、RTOS、外设驱动打交道。
+        严苛的嵌入式开发环境——受限的 RAM、微秒级的时序、一 crash 就挂的硬件——让我养成了<b>严谨、防御性编程、交付前充分测试</b>的职业习惯。
+      </p>
+      <p>
+        2025 年，AI 编程工具爆发，我开始用 Claude Code + 专业 Agent 全家桶进行 Web/小程序开发。
+        嵌入式工程师的逻辑思维 + AI 工具链的效率，让我一个人能产出团队级的交付质量。
+      </p>
+      <div class="tech-tags">
+        <span>C / C++</span><span>ARM Cortex-M</span><span>FreeRTOS</span>
+        <span>Keil MDK</span><span>STM32</span><span>ESP32</span>
+        <span>Python</span><span>HTML/CSS/JS</span><span>微信小程序</span>
+        <span>Git</span><span>Claude Code</span>
+      </div>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="num">7+</div>
+        <div class="label">年嵌入式开发经验</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">3天</div>
+        <div class="label">一个网站从需求到上线</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">AI×</div>
+        <div class="label">AI 工具链武装效率</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">50%</div>
+        <div class="label">比市场价省一半</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="section-header">
+    <span class="tag">Showcase</span>
+    <h2>项目案例</h2>
+    <p>更多案例正在积累中——每完成一个项目，这里就多一块拼图。</p>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-img">📱</div>
+      <div class="project-body">
+        <h4>会员积分小程序</h4>
+        <p>扫码积分 + 余额查询 + 消费记录 + 数据看板，完整的小程序前后端方案。</p>
+        <div class="project-tags"><span>微信小程序</span><span>云开发</span><span>支付</span></div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-img">🌐</div>
+      <div class="project-body">
+        <h4>个人作品集网站</h4>
+        <p>就是你正在看的这个站。响应式设计 + 现代化 UI，免费部署在 GitHub Pages。</p>
+        <div class="project-tags"><span>HTML/CSS</span><span>响应式</span><span>单页</span></div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-img">🔧</div>
+      <div class="project-body">
+        <h4>Cortex-M 固件框架</h4>
+        <p>自研的 STM32 通用外设驱动库，UART/SPI/I2C/DMA 开箱即用，带完整错误处理。</p>
+        <div class="project-tags"><span>STM32</span><span>HAL/LL</span><span>FreeRTOS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="section-header">
+    <span class="tag">Contact</span>
+    <h2>有想法？聊聊</h2>
+    <p>没有套路，先聊清楚需求再说做不做。不收费咨询。</p>
+  </div>
+  <div class="contact-card">
+    <h3>📮 联系方式</h3>
+    <div class="email">yxin@example.com</div>
+    <p style="color:#94a3b8;font-size:.9rem">也欢迎微信联系（请备注"外包咨询"）</p>
+    <div class="socials">
+      <a href="#">💬 微信</a>
+      <a href="#">🐙 GitHub</a>
+      <a href="#">📧 邮件</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 颜鑫 — 用 AI 重新定义独立开发</p>
+</footer>
+
+<script>
+// Navbar scroll effect
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Scroll-triggered fade animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('animate');
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.service-card, .project-card, .stat-card, .process-step, .contact-card').forEach(el => {
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
